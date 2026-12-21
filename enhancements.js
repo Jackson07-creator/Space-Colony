@@ -18,4 +18,13 @@
     scene.setAttribute("role", "img");
     scene.setAttribute("aria-label", "Animated space scene with the colony spaceship and surrounding planets.");
   }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.target && /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
+    const key = event.key.toLowerCase();
+    if (key === "p" && gameScreen.classList.contains("active")) $("#pauseBtn")?.click();
+    if (key === "m" && gameScreen.classList.contains("active")) $("#soundBtn")?.click();
+  });
+
 })();
