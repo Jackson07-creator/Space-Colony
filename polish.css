@@ -60,3 +60,14 @@
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+
+
+@media (max-width: 520px) {
+  .game-screen { padding-inline: 12px; }
+  .game-header { gap: 10px; }
+  .scene-panel { min-height: 210px; }
+  .resource-grid { gap: 8px; }
+  .resource-card { padding: 10px; }
+  .action-grid { gap: 7px; }
+}
+
