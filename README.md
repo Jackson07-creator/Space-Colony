@@ -81,3 +81,8 @@ Before publishing a change, verify:
 - [ ] Win and failure results show the correct summary.
 - [ ] The layout remains usable at desktop and narrow mobile widths.
 
+
+
+## Accessibility and local data
+The interface includes visible keyboard focus styling, a reduced-motion option, accessible labels for the canvas and resource meters, and polite announcements for status notifications. The game does not require an account or send gameplay progress to a server. Best-score data is stored in the browser's local storage on the device where the game is played.
+
