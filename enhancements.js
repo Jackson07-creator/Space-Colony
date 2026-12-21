@@ -60,4 +60,9 @@
   });
   labelMeters();
 
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && gameScreen.classList.contains("active")) $("#pauseBtn")?.click();
+  });
+
 })();
