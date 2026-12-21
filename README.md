@@ -69,3 +69,15 @@ The project is split into three main layers:
 2. **Presentation:** `style.css` and `polish.css` define the visual system, responsive layout, feedback, and focus states.
 3. **Simulation:** `game.js` owns mission state, resource calculations, player actions, scoring, sound, and Canvas drawing. `enhancements.js` adds optional browser and accessibility behavior without changing simulation rules.
 
+
+
+## Manual test checklist
+Before publishing a change, verify:
+- [ ] Menu opens the level selector and instruction screen.
+- [ ] Both missions can be started and restarted.
+- [ ] Resource actions update the correct meters and command log.
+- [ ] Mission switches can be toggled in the mission that supports them.
+- [ ] Pause, resume, and return-to-menu controls work.
+- [ ] Win and failure results show the correct summary.
+- [ ] The layout remains usable at desktop and narrow mobile widths.
+
