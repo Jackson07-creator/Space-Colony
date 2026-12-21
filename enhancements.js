@@ -35,4 +35,29 @@
   applyMotionPreference();
   motionPreference?.addEventListener?.("change", applyMotionPreference);
 
+
+  const meters = [
+    ["oxygenValue", "oxygenBar", "Oxygen"],
+    ["foodValue", "foodBar", "Food"],
+    ["energyValue", "energyBar", "Energy"],
+    ["crewValue", "crewBar", "Crew condition"]
+  ];
+  const labelMeters = () => meters.forEach(([valueId, barId, label]) => {
+    const value = $("#" + valueId);
+    const bar = $("#" + barId);
+    if (!value || !bar) return;
+    const amount = Number.parseFloat(value.textContent) || 0;
+    bar.setAttribute("role", "progressbar");
+    bar.setAttribute("aria-label", label);
+    bar.setAttribute("aria-valuemin", "0");
+    bar.setAttribute("aria-valuemax", "100");
+    bar.setAttribute("aria-valuenow", String(Math.max(0, Math.min(100, amount))));
+  });
+  const meterObserver = new MutationObserver(labelMeters);
+  meters.forEach(([valueId]) => {
+    const node = $("#" + valueId);
+    if (node) meterObserver.observe(node, { childList: true, characterData: true, subtree: true });
+  });
+  labelMeters();
+
 })();
