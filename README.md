@@ -61,3 +61,11 @@ Every simulation cycle changes the colony's reserves. Use the command deck befor
 
 **Red Shift** has a tighter storage cap and faster resource drain. Switches are trade-offs: environmental protection and greenhouse support help some systems but consume energy. Low-power mode can extend reserves when used at the right moment.
 
+
+
+## Architecture
+The project is split into three main layers:
+1. **Markup:** `index.html` defines menu, level selection, instructions, game HUD, pause, and results screens.
+2. **Presentation:** `style.css` and `polish.css` define the visual system, responsive layout, feedback, and focus states.
+3. **Simulation:** `game.js` owns mission state, resource calculations, player actions, scoring, sound, and Canvas drawing. `enhancements.js` adds optional browser and accessibility behavior without changing simulation rules.
+
