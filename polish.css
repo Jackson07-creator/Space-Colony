@@ -25,3 +25,11 @@
 }
 .resource-card.resource-critical b { color: #ff91a7; }
 
+
+
+.mission-step { transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+.mission-step.done {
+  border-color: #8fdda866;
+  background: #8fdda80d;
+}
+
