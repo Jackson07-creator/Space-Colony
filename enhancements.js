@@ -27,4 +27,12 @@
     if (key === "m" && gameScreen.classList.contains("active")) $("#soundBtn")?.click();
   });
 
+
+  const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  const applyMotionPreference = () => {
+    document.documentElement.classList.toggle("reduce-motion", Boolean(motionPreference?.matches));
+  };
+  applyMotionPreference();
+  motionPreference?.addEventListener?.("change", applyMotionPreference);
+
 })();
