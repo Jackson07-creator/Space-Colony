@@ -54,3 +54,10 @@ Every simulation cycle changes the colony's reserves. Use the command deck befor
 - Recharge energy to keep essential systems operational.
 - Protect crew condition by avoiding prolonged shortages.
 
+
+
+## Mission strategy
+**First Light** is the onboarding mission. Learn how each command affects the resource balance before spending actions rapidly.
+
+**Red Shift** has a tighter storage cap and faster resource drain. Switches are trade-offs: environmental protection and greenhouse support help some systems but consume energy. Low-power mode can extend reserves when used at the right moment.
+
