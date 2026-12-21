@@ -52,3 +52,11 @@
 }
 .side-card:hover { border-color: #7ccaff35; }
 
+
+
+.modal-card { animation: colony-modal-in .28s cubic-bezier(.2,.75,.25,1) both; }
+@keyframes colony-modal-in {
+  from { opacity: 0; transform: translateY(12px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
