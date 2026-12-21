@@ -45,3 +45,12 @@ Use a recent version of Chrome, Edge, Firefox, or Safari with JavaScript and Can
 
 ## Development notes
 The project intentionally uses plain HTML, CSS, and JavaScript so it can be opened and studied without installing dependencies. When changing mission rules, test both levels from a fresh run and verify win, failure, pause, restart, and return-to-menu flows.
+
+
+## Resource management loop
+Every simulation cycle changes the colony's reserves. Use the command deck before a resource reaches a critical threshold:
+- Restore oxygen before life support becomes unstable.
+- Replenish food and use greenhouse support where available.
+- Recharge energy to keep essential systems operational.
+- Protect crew condition by avoiding prolonged shortages.
+
