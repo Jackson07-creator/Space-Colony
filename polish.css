@@ -33,3 +33,15 @@
   background: #8fdda80d;
 }
 
+
+
+.action-btn {
+  transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.action-btn:hover {
+  transform: translateY(-2px);
+  border-color: #58d7ff75;
+  box-shadow: 0 8px 20px #0003;
+}
+.action-btn:active { transform: translateY(0) scale(.985); }
+
