@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b18" />
+  <title>SPACE COLONY // Survival Command</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-grid"></div>
+  <main id="app">
+    <section id="menuScreen" class="screen menu-screen active">
+      <div class="menu-top">
+        <span class="brand-mark">SC<span>://</span>287</span>
+        <span class="status"><i></i> SYSTEM ONLINE</span>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow">DEEP SPACE COLONIZATION PROGRAM · 2189</p>
+        <h1>SPACE<br><em>COLONY</em></h1>
+        <p class="hero-sub">
+          One station. Four vital systems. An entire civilization<br class="desktop-only"/>
+          depending on your decisions.
+        </p>
+        <div class="menu-actions">
+          <button class="primary-btn" id="playBtn">INITIALIZE MISSION <span>↗</span></button>
+          <button class="ghost-btn" id="levelsBtn">MISSION SELECT</button>
+          <button class="ghost-btn" id="howBtn">HOW TO PLAY</button>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="planet planet-a"></div>
+        <div class="planet planet-b"></div>
+        <div class="orbit orbit-a"></div>
+        <div class="orbit orbit-b"></div>
+        <div class="station">
+          <div class="station-core"></div>
+          <div class="station-wing left"></div>
+          <div class="station-wing right"></div>
+          <div class="station-ring"></div>
+        </div>
+        <div class="scanline"></div>
+      </div>
+
+      <div class="menu-footer">
+        <span>SECTOR 07 · KEPLER EXPANSE</span>
+        <span>BUILD 2.8.7 <b>◆</b> OFFLINE READY</span>
+      </div>
+    </section>
+
+    <section id="levelScreen" class="screen modal-screen">
+      <div class="modal-card">
+        <button class="close-btn" data-close="levelScreen">×</button>
+        <p class="eyebrow">MISSION ARCHIVE</p>
+        <h2>Select deployment</h2>
+        <div class="level-options">
+          <button class="level-card" data-level="1">
+            <span class="level-number">01</span>
+            <span><b>FIRST LIGHT</b><small>Learn the colony systems · Guided survival</small></span>
+            <span class="level-arrow">↗</span>
+          </button>
+          <button class="level-card" data-level="2">
+            <span class="level-number">02</span>
+            <span><b>RED SHIFT</b><small>Environmental switches · Strict resource cap</small></span>
+            <span class="level-arrow">↗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="howScreen" class="screen modal-screen">
+      <div class="modal-card how-card">
+        <button class="close-btn" data-close="howScreen">×</button>
+        <p class="eyebrow">FIELD MANUAL / 01</p>
+        <h2>Keep humanity alive.</h2>
+        <p>
+          Every cycle consumes oxygen, food and energy. Use your action controls
+          to produce supplies, repair systems and keep the crew stable.
+        </p>
+        <div class="manual-grid">
+          <div>
+            <b>01 / MONITOR</b>
+            <span>Watch the four resource meters. Letting any vital system reach zero ends the mission.</span>
+          </div>
+          <div>
+            <b>02 / TAKE ACTION</b>
+            <span>Produce oxygen, harvest food, recharge power or support the crew.</span>
+          </div>
+          <div>
+            <b>03 / ADAPT</b>
+            <span>Level 2 adds environmental switches. Toggle systems to reduce demand.</span>
+          </div>
+          <div>
+            <b>04 / SURVIVE</b>
+            <span>Reach the mission target and complete the checklist to win.</span>
+          </div>
+        </div>
+        <button class="primary-btn full" data-close="howScreen">UNDERSTOOD</button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen">
+      <header class="game-header">
+        <div class="brand-mark">SC<span>://</span>287</div>
+        <div class="mission-title">
+          <small>ACTIVE OPERATION</small>
+          <b id="missionName">FIRST LIGHT</b>
+        </div>
+        <div class="header-right">
+          <span class="live-tag"><i></i> LIVE</span>
+          <button id="soundBtn" class="icon-btn" title="Toggle sound">♫</button>
+          <button id="pauseBtn" class="icon-btn" title="Pause">Ⅱ</button>
+        </div>
+      </header>
+
+      <div class="game-layout">
+        <section class="main-column">
+          <div class="scene-panel">
+            <canvas id="scene" width="1000" height="430"></canvas>
+            <div class="scene-overlay">
+              <span id="phaseLabel">COLONY STATUS / STABLE</span>
+              <span id="cycleLabel">CYCLE 01</span>
+            </div>
+            <div class="objective">
+              <small>MISSION OBJECTIVE</small>
+              <b id="objectiveText">Survive 90 cycles and maintain all systems.</b>
+              <div class="progress-track"><span id="objectiveProgress"></span></div>
+            </div>
+          </div>
+
+          <div class="resource-grid">
+            <article class="resource-card oxygen">
+              <div class="resource-head"><span class="resource-icon">◉</span><span>OXYGEN</span><small id="oxygenTrend">+ / -</small></div>
+              <div class="resource-value"><b id="oxygenValue">100</b><small>%</small></div>
+              <div class="meter"><span id="oxygenBar"></span></div>
+              <small class="resource-note">LIFE SUPPORT</small>
+            </article>
+
+            <article class="resource-card food">
+              <div class="resource-head"><span class="resource-icon">✳</span><span>FOOD</span><small id="foodTrend">+ / -</small></div>
+              <div class="resource-value"><b id="foodValue">100</b><small>%</small></div>
+              <div class="meter"><span id="foodBar"></span></div>
+              <small class="resource-note">SUPPLY RESERVE</small>
+            </article>
+
+            <article class="resource-card energy">
+              <div class="resource-head"><span class="resource-icon">ϟ</span><span>ENERGY</span><small id="energyTrend">+ / -</small></div>
+              <div class="resource-value"><b id="energyValue">100</b><small>%</small></div>
+              <div class="meter"><span id="energyBar"></span></div>
+              <small class="resource-note">POWER GRID</small>
+            </article>
+
+            <article class="resource-card crew">
+              <div class="resource-head"><span class="resource-icon">⌘</span><span>POPULATION</span><small id="crewTrend">STABLE</small></div>
+              <div class="resource-value"><b id="crewValue">100</b><small> CREW</small></div>
+              <div class="meter"><span id="crewBar"></span></div>
+              <small class="resource-note">COLONY HEALTH</small>
+            </article>
+          </div>
+
+          <div class="action-panel">
+            <div class="panel-heading">
+              <div><small>COMMAND DECK</small><h3>Colony operations</h3></div>
+              <span id="actionHint">Choose an operation</span>
+            </div>
+            <div class="action-grid">
+              <button class="action-btn" data-action="oxygen">
+                <span class="action-symbol blue">◉</span>
+                <b>OXYGEN BOOST</b><small>+18 O₂ · −10 energy</small>
+              </button>
+              <button class="action-btn" data-action="food">
+                <span class="action-symbol green">✳</span>
+                <b>HARVEST FOOD</b><small>+20 food · −8 energy</small>
+              </button>
+              <button class="action-btn" data-action="energy">
+                <span class="action-symbol amber">ϟ</span>
+                <b>SOLAR CHARGE</b><small>+22 energy · 1 cycle</small>
+              </button>
+              <button class="action-btn" data-action="crew">
+                <span class="action-symbol violet">⌘</span>
+                <b>CREW SUPPORT</b><small>+8 crew · −12 food</small>
+              </button>
+              <button class="action-btn" data-action="repair">
+                <span class="action-symbol pink">⌁</span>
+                <b>REPAIR SYSTEM</b><small>Restore weakest system · −15 energy</small>
+              </button>
+              <button class="action-btn" data-action="rest">
+                <span class="action-symbol white">Ⅱ</span>
+                <b>HOLD POSITION</b><small>Recover a cycle · conserve power</small>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side-column">
+          <div class="side-card mission-steps-card">
+            <div class="panel-heading">
+              <div><small>MISSION CHECKLIST</small><h3>Steps to complete</h3></div>
+              <span id="stepsCount" class="steps-count">0 / 5</span>
+            </div>
+            <div id="missionSteps" class="mission-steps"></div>
+            <div class="steps-foot"><span>MISSION PROGRESS</span><b id="stepsPercent">0%</b></div>
+            <div class="steps-meter"><span id="stepsBar"></span></div>
+          </div>
+
+          <div class="side-card">
+            <div class="panel-heading">
+              <div><small>MISSION TELEMETRY</small><h3>Flight data</h3></div>
+              <span class="telemetry-dot"></span>
+            </div>
+            <div class="stat-row"><span>TIME REMAINING</span><b id="timerValue">02:00</b></div>
+            <div class="stat-row"><span>SURVIVAL CYCLES</span><b id="cycleValue">0 / 90</b></div>
+            <div class="stat-row"><span>MISSION SCORE</span><b id="scoreValue">000000</b></div>
+            <div class="stat-row"><span>CREW MORALE</span><b id="moraleValue">OPTIMAL</b></div>
+          </div>
+
+          <div id="switchCard" class="side-card switch-card hidden">
+            <div class="panel-heading">
+              <div><small>LEVEL 02 / ENVIRONMENT</small><h3>System switches</h3></div>
+            </div>
+            <div class="switch-row">
+              <span><b>THERMAL SHIELD</b><small>Reduce environmental drain</small></span>
+              <button class="toggle on" data-switch="thermal"><i></i></button>
+            </div>
+            <div class="switch-row">
+              <span><b>GREENHOUSE</b><small>Food production online</small></span>
+              <button class="toggle on" data-switch="greenhouse"><i></i></button>
+            </div>
+            <div class="switch-row">
+              <span><b>LOW-POWER MODE</b><small>Reduce energy consumption</small></span>
+              <button class="toggle" data-switch="lowpower"><i></i></button>
+            </div>
+          </div>
+
+          <div class="side-card log-card">
+            <div class="panel-heading">
+              <div><small>SHIP AI / ACTIVITY</small><h3>Command log</h3></div>
+              <span class="log-live">● REC</span>
+            </div>
+            <div id="logList" class="log-list">
+              <p><time>00:00</time><span>Colony systems initialized.</span></p>
+              <p><time>00:01</time><span>Awaiting commander input.</span></p>
+            </div>
+          </div>
+
+          <div class="side-card tip-card">
+            <span class="tip-icon">✧</span>
+            <div>
+              <b>COMMANDER'S TIP</b>
+              <p id="tipText">Keep energy above 20% so life-support actions remain available.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="pauseScreen" class="screen modal-screen">
+      <div class="modal-card compact-card">
+        <p class="eyebrow">MISSION PAUSED</p>
+        <h2>Systems on standby.</h2>
+        <button class="primary-btn full" id="resumeBtn">RESUME MISSION</button>
+        <button class="ghost-btn full" id="restartPauseBtn">RESTART MISSION</button>
+        <button class="ghost-btn full" id="menuPauseBtn">RETURN TO MENU</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen modal-screen">
+      <div class="modal-card compact-card result-card">
+        <div id="resultIcon" class="result-icon">✦</div>
+        <p class="eyebrow" id="resultEyebrow">MISSION COMPLETE</p>
+        <h2 id="resultTitle">Colony sustained.</h2>
+        <p id="resultText">All mission objectives have been completed.</p>
+        <div class="result-stats">
+          <div><small>FINAL SCORE</small><b id="finalScore">000000</b></div>
+          <div><small>SURVIVAL</small><b id="finalCycles">90 CYCLES</b></div>
+          <div><small>BEST SCORE</small><b id="bestScore">000000</b></div>
+        </div>
+        <button class="primary-btn full" id="nextBtn">DEPLOY LEVEL 02</button>
+        <button class="ghost-btn full" id="retryBtn">RETRY MISSION</button>
+        <button class="ghost-btn full" id="menuResultBtn">RETURN TO MENU</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="game.js"></script>
+</body>
+</html>
