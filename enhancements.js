@@ -65,4 +65,16 @@
     if (document.hidden && gameScreen.classList.contains("active")) $("#pauseBtn")?.click();
   });
 
+
+  const connectionToast = (message) => {
+    const node = $("#toast");
+    if (!node) return;
+    node.textContent = message;
+    node.classList.add("show");
+    window.clearTimeout(connectionToast.timer);
+    connectionToast.timer = window.setTimeout(() => node.classList.remove("show"), 2600);
+  };
+  window.addEventListener("offline", () => connectionToast("CONNECTION LOST — LOCAL GAME STILL AVAILABLE"));
+  window.addEventListener("online", () => connectionToast("CONNECTION RESTORED"));
+
 })();
