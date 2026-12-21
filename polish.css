@@ -4,3 +4,14 @@
   outline-offset: 3px;
   box-shadow: 0 0 0 4px #58d7ff22;
 }
+
+
+.resource-card {
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.resource-card:hover {
+  transform: translateY(-3px);
+  border-color: #70cfff66;
+  box-shadow: 0 12px 28px #0003;
+}
+
