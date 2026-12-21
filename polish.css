@@ -71,3 +71,13 @@
   .action-grid { gap: 7px; }
 }
 
+
+
+@media (max-width: 360px) {
+  .game-screen { padding-inline: 9px; }
+  .resource-grid, .action-grid { gap: 6px; }
+  .resource-card { padding: 9px 8px; }
+  .action-btn { padding: 9px 5px; }
+  .modal-card { padding-inline: 18px; }
+}
+
