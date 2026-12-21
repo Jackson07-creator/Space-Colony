@@ -15,3 +15,13 @@
   box-shadow: 0 12px 28px #0003;
 }
 
+
+
+.resource-card.resource-warning { border-color: #ffc56b80; }
+.resource-card.resource-warning b { color: #ffd28b; }
+.resource-card.resource-critical {
+  border-color: #ff718c;
+  box-shadow: inset 0 0 22px #ff476b18;
+}
+.resource-card.resource-critical b { color: #ff91a7; }
+
