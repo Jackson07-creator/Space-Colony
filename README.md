@@ -86,3 +86,12 @@ Before publishing a change, verify:
 ## Accessibility and local data
 The interface includes visible keyboard focus styling, a reduced-motion option, accessible labels for the canvas and resource meters, and polite announcements for status notifications. The game does not require an account or send gameplay progress to a server. Best-score data is stored in the browser's local storage on the device where the game is played.
 
+
+
+## Possible future improvements
+- Add more missions with distinct environmental hazards.
+- Add a colony upgrade tree and unlockable ship modules.
+- Introduce save-and-resume support for unfinished missions.
+- Add optional touch-first controls and additional sound settings.
+- Expand automated checks for resource balancing and mission completion.
+
