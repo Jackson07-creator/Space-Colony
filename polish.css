@@ -45,3 +45,10 @@
 }
 .action-btn:active { transform: translateY(0) scale(.985); }
 
+
+
+.side-card, .resource-card, .action-panel {
+  box-shadow: 0 10px 28px #00000018;
+}
+.side-card:hover { border-color: #7ccaff35; }
+
